@@ -16,7 +16,7 @@ public class CookieShopMenu {
         System.out.println("4. Search Customers");
         System.out.println("5. Process Order");
         System.out.println("6. Update Order Status");
-        System.out.println("6. View Completed Orders");
+        System.out.println("7. View Completed Orders");
         System.out.println("0. Exit");
     }
 
