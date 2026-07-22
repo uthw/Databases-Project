@@ -32,6 +32,8 @@ public class CustomerFunctions {
 
         String sql = "INSERT INTO CUSTOMER (CustomerID, FirstName, LastName, PhoneNum, Username, Password, CommMethod, StreetAddress, City, State, Zipcode) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         SQLUtils.updateDb(sql, customerId, firstName, lastName, phoneNumber, username, password, commMethod, streetAddress, city, state, zipCode);
+
+        System.out.println("Add completed");
     }
 
     public static void editCustomer(Scanner sc) {

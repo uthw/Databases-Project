@@ -56,16 +56,14 @@ public class SQLUtils {
 
             // Print column names
             for (int i = 1; i <= columnCount; i++) {
-                System.out.print(rsmd.getColumnName(i));
-                System.out.print("\t");
+                System.out.printf("%-18s", rsmd.getColumnLabel(i));
             }
             System.out.println();
 
             // Print data
             while (rs.next()) {
                 for (int i = 1; i <= columnCount; i++) {
-                    System.out.print(rs.getString(i));
-                    System.out.print("\t");
+                    System.out.printf("%-18s", rs.getString(i));
                 }
                 System.out.println();
             }
