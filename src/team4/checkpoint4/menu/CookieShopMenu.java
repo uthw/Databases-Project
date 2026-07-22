@@ -2,6 +2,7 @@ package team4.checkpoint4.menu;
 
 import team4.checkpoint4.functions.CustomerFunctions;
 import team4.checkpoint4.functions.OrderFunctions;
+import team4.checkpoint4.functions.Reports;
 
 import java.util.Scanner;
 
@@ -50,6 +51,18 @@ public class CookieShopMenu {
                     break;
                 case 7:
                     OrderFunctions.getCompletedOrders(scanner);
+                    break;
+                case 8:
+                    Reports.totalItemsPurchasedByCustomer();
+                    break;
+                case 9:
+                    Reports.mostPopularCookie();
+                    break;
+                case 10:
+                    Reports.customerWithMostOrders();
+                    break;
+                case 11:
+                    Reports.filterCookiesByFlavorAndDate(scanner);
                     break;
                 case 0:
                     System.out.println("Goodbye");

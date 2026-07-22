@@ -8,7 +8,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class CookieShop {
-    public static final String DATABASE = "db/CookieShop04.db";
+    public static final String DATABASE = "CookieShop04.db";
     public static Connection conn = null;
 
     public static Connection initializeDb() {

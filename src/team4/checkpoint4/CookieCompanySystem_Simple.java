@@ -3,6 +3,8 @@ package team4.checkpoint4;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import team4.checkpoint4.functions.Reports;
+
 public class CookieCompanySystem_Simple {
 
 
@@ -15,6 +17,10 @@ public class CookieCompanySystem_Simple {
 
 
     public static void main(String[] args) {
+        CookieShop.conn = CookieShop.initializeDb();
+        if (CookieShop.conn == null) {
+            System.out.println("Database connetion failed");
+        }
         addDummyData();
 
 
@@ -369,10 +375,55 @@ public class CookieCompanySystem_Simple {
 
         System.out.println("Delivery option completed.");
     }
-    //reports are implemented later on so we don't make this right now.
+
     public static void reports() {
-        System.out.println("Reports will be implemented later on.");
+        int choice = -1;
+
+        while (choice != 0) {
+            System.out.println("\nREPORTS MENU");
+            System.out.println("1. Total items purchased by each customer");
+            System.out.println("2. Most popular cookie");
+            System.out.println("3. Most frequently used supplier");
+            System.out.println("4. Customer with the most orders");
+            System.out.println("5. Filter cookies by flavor and date");
+            System.out.println("0. Return to Main Menu");
+            System.out.print("Enter a report choice: ");
+
+            choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1:
+                    Reports.totalItemsPurchasedByCustomer();
+                    break;
+
+                case 2:
+                    Reports.mostPopularCookie();
+                    break;
+
+                case 3:
+                    Reports.mostUsedSupplier();
+                    break;
+
+                case 4:
+                    Reports.customerWithMostOrders();
+                    break;
+
+                case 5:
+                    Reports.filterCookiesByFlavorAndDate(scanner);
+                    break;
+
+                case 0:
+                    System.out.println("Returning to main menu.");
+                    break;
+
+                default:
+                    System.out.println("Invalid report choice.");
+                    break;
+            }
+        }
     }
+
 
 
     public static void listAllData() {
