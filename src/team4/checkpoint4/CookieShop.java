@@ -31,7 +31,7 @@ public class CookieShop {
         return conn;
     }
 
-    static void main(String[] args) {
+    public static void main(String[] args) {
         conn = initializeDb();
 
         CookieShopMenu.optionsLoop();
